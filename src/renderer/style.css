@@ -82,6 +82,15 @@ main {
 header {
     text-align: center;
     margin-bottom: 8px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+header.compact {
+    text-align: left;
+    margin-bottom: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
 }
 
 header h1 {
@@ -94,12 +103,29 @@ header h1 {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+header.compact h1 {
+    font-size: 1.25rem;
+    margin-bottom: 0;
 }
 
 header p {
     color: var(--text-dim);
     font-size: 1rem;
     font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+header.compact p {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* Adjust main padding when compact */
+main:has(header.compact) {
+    padding-top: 40px;
 }
 
 /* Drop Zone */

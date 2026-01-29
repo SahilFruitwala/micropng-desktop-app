@@ -13,6 +13,7 @@ const clearBtn = document.getElementById('clear-btn')!;
 const compressBtn = document.getElementById('compress-btn') as HTMLButtonElement;
 const statusMsg = document.getElementById('status-message')!;
 const fileCountEl = document.getElementById('file-count')!;
+const header = document.querySelector('header')!;
 
 const saveBtn = document.getElementById('save-btn')!;
 
@@ -94,6 +95,7 @@ function resetApp() {
     statusMsg.className = 'status';
     
     updateUI();
+    header.classList.remove('compact');
     (electronAPI as any).clearTempFiles().catch(console.error);
 }
 
@@ -109,6 +111,7 @@ function showComparison(result: any, originalFile: any, context: 'main' | 'batch
     batchResultsSection.classList.add('hidden'); // Ensure batch results are hidden
     comparisonSection.classList.remove('hidden');
     compressBtn.classList.add('hidden'); // Hide main compress button
+    header.classList.add('compact');
     
     navigationContext = context;
 
@@ -146,6 +149,7 @@ function showBatchResults(results: any[]) {
     comparisonSection.classList.add('hidden');
     batchResultsSection.classList.remove('hidden');
     compressBtn.classList.add('hidden');
+    header.classList.add('compact');
 
     batchResults = results;
     resultsList.innerHTML = '';
