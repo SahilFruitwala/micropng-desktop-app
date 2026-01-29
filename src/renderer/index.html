@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroPng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-region"></div>
+    <main>
+        <header>
+            <h1>MicroPng</h1>
+            <p>Simple, powerful image compression</p>
+        </header>
+
+        <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-content">
+                <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>Drop images or folders here or <button id="select-btn">Select Files</button></p>
+            </div>
+        </div>
+
+        <section id="file-list-section" class="hidden">
+            <div class="section-header">
+                <div class="batch-title-group">
+                    <h3>Selected Files</h3>
+                    <span id="file-count" class="badge">0</span>
+                </div>
+                <button id="clear-btn" class="text-btn">Clear All</button>
+            </div>
+            <ul id="file-list"></ul>
+        </section>
+
+        <section id="options-section" class="hidden">
+            <h3>Compression Settings</h3>
+            <div class="options-grid">
+                <div class="option-group">
+                    <label>Format</label>
+                    <select id="format">
+                        <option value="">Auto (Original)</option>
+                        <option value="jpeg">JPEG</option>
+                        <option value="png">PNG</option>
+                        <option value="webp">WebP</option>
+                        <option value="avif">AVIF</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label>Quality</label>
+                    <select id="level">
+                        <option value="best">Best (High Quality)</option>
+                        <option value="mid" selected>Mid (Balanced)</option>
+                        <option value="low">Low (Maximum Compression)</option>
+                        <option value="lossless">Lossless</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label>Target Size (KB)</label>
+                    <input type="number" id="target-size" placeholder="Optional">
+                </div>
+                <div class="option-group">
+                    <label>Speed</label>
+                    <select id="speed">
+                        <option value="normal">Normal</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="compress-btn" class="primary-btn">Compress & Save</button>
+        </section>
+
+        <section id="batch-results-section" class="hidden">
+            <div class="section-header">
+                <div class="batch-title-group">
+                    <input type="checkbox" id="select-all-results" checked>
+                    <h3 id="batch-summary-title">Batch Results</h3>
+                </div>
+                <span id="batch-savings-badge" class="badge">--% Saved</span>
+            </div>
+            
+            <div class="results-list-container">
+                <ul id="results-list" class="results-list"></ul>
+            </div>
+
+            <div class="action-row">
+                <button id="batch-reset-btn" class="secondary-btn">Start Over</button>
+                <button id="batch-save-btn" class="primary-btn">Save Selected</button>
+            </div>
+        </section>
+
+        <section id="comparison-section" class="hidden">
+            <h3 class="section-title">Preview & Compare</h3>
+            <div class="comparison-container" id="comparison-container">
+                <!-- Images will be injected here or src set -->
+                <div class="image-wrapper" id="original-wrapper">
+                    <img id="original-preview" src="" alt="Original">
+                </div>
+                <div class="image-wrapper overlay" id="compressed-wrapper">
+                    <img id="compressed-preview" src="" alt="Compressed">
+                </div>
+                <span class="img-label label-original">Original</span>
+                <span class="img-label label-compressed">Compressed</span>
+                <div class="slider-handle" id="slider-handle"></div>
+                <input type="range" min="0" max="100" value="50" class="slider" id="compare-slider">
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Original Size</span>
+                    <span class="stat-value" id="original-size">--</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">New Size</span>
+                    <span class="stat-value accent" id="compressed-size">--</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Saved</span>
+                    <span class="stat-value accent" id="savings">--%</span>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button id="back-btn" class="secondary-btn">Back</button>
+                <button id="reset-preview-btn" class="secondary-btn">Start Over</button>
+                <button id="save-btn" class="primary-btn">Save Image</button>
+            </div>
+        </section>
+
+        <div id="status-message" class="status"></div>
+    </main>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

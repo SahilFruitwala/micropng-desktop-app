@@ -1,0 +1,92 @@
+{
+  "name": "micropng-desktop",
+  "version": "1.0.0",
+  "description": "A minimalist PNG and image compressor for macOS.",
+  "author": "Sahil Fruitwala",
+  "main": "dist/main.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build:main": "bun build ./src/main.ts --target node --external electron --external sharp --outdir ./dist && bun build ./src/preload.ts --target node --external electron --format cjs --outfile ./dist/preload.js",
+    "build:renderer": "bun build ./src/renderer/renderer.ts --target browser --outdir ./dist/renderer",
+    "copy:assets": "mkdir -p dist/renderer && cp src/renderer/index.html dist/renderer/index.html && cp src/renderer/style.css dist/renderer/style.css",
+    "build": "bun run build:main && bun run build:renderer && bun run copy:assets",
+    "start": "electron .",
+    "dev": "bun run build && electron .",
+    "dist": "bun run build && electron-builder",
+    "dist:all": "bun run build && electron-builder -mwl",
+    "pack": "bun run build && electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.sahil.micropng",
+    "productName": "MicroPng",
+    "directories": {
+      "output": "dist-app",
+      "buildResources": "build"
+    },
+    "compression": "maximum",
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "node_modules/sharp/lib/**/*",
+      "node_modules/sharp/package.json",
+      "node_modules/@img/sharp-darwin-arm64/**/*",
+      "node_modules/@img/sharp-libvips-darwin-arm64/**/*",
+      "node_modules/@img/sharp-win32-x64/**/*",
+      "node_modules/@img/sharp-libvips-win32-x64/**/*",
+      "node_modules/@img/sharp-linux-x64/**/*",
+      "node_modules/@img/sharp-libvips-linux-x64/**/*",
+      "node_modules/color/**/*",
+      "node_modules/color-convert/**/*",
+      "node_modules/color-name/**/*",
+      "node_modules/detect-libc/**/*",
+      "node_modules/is-arrayish/**/*",
+      "node_modules/semver/**/*"
+    ],
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.utilities",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Utility"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 410,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 130,
+          "y": 150,
+          "type": "file"
+        }
+      ]
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/sharp",
+      "node_modules/@img"
+    ]
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^20.11.0",
+    "electron": "^40.1.0",
+    "electron-builder": "^26.4.0"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}
